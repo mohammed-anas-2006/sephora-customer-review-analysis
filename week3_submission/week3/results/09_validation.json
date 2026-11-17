@@ -1,0 +1,195 @@
+{
+  "counts": {
+    "PASS": 24,
+    "WARNING": 5,
+    "NOT TESTED": 2
+  },
+  "checks": [
+    {
+      "id": "V01",
+      "check": "Output files exist",
+      "status": "PASS",
+      "detail": "7/7 data/table/result files present; 10 figures present"
+    },
+    {
+      "id": "V02",
+      "check": "Processed files can be loaded",
+      "status": "PASS",
+      "detail": "reviews_clean.parquet 1,094,187 rows x 73 columns; products_clean.csv 8,494 rows"
+    },
+    {
+      "id": "V03",
+      "check": "Required columns present",
+      "status": "PASS",
+      "detail": "37/37 required columns"
+    },
+    {
+      "id": "V04",
+      "check": "Data types are correct",
+      "status": "PASS",
+      "detail": "rating int, review_date datetime, flags bool, is_recommended Int8 in {0,1,NA}, ids text, row_id unique"
+    },
+    {
+      "id": "V05",
+      "check": "Ratings within 1-5 and complete",
+      "status": "PASS",
+      "detail": "min 1, max 5, missing 0"
+    },
+    {
+      "id": "V06",
+      "check": "Product IDs handled consistently",
+      "status": "PASS",
+      "detail": "2,351 product IDs; all in catalogue: True; max names/brands per ID: 1; max prices per ID: 1; all match 'P<digits>': True"
+    },
+    {
+      "id": "V07",
+      "check": "Exact duplicates removed",
+      "status": "PASS",
+      "detail": "0 duplicated rows (18 raw columns) in the processed data"
+    },
+    {
+      "id": "V10",
+      "check": "Original columns unchanged for every retained row",
+      "status": "PASS",
+      "detail": "1,094,187 retained rows compared with the raw files on 19 original columns; value differences: 0"
+    },
+    {
+      "id": "V08",
+      "check": "Row counts reconcile (input - removed = output)",
+      "status": "PASS",
+      "detail": "1,094,411 input - 224 removed (audit file) = 1,094,187 output; rows absent from output vs raw files: 224; every audit row points to a retained row: True"
+    },
+    {
+      "id": "V09",
+      "check": "Missing values measured and not imputed",
+      "status": "PASS",
+      "detail": "is_recommended missing 167,873 (raw 167,988 minus 115 in removed duplicates = 167,873); cells imputed: 0"
+    },
+    {
+      "id": "V11",
+      "check": "Zero votes distinguished from missing helpfulness",
+      "status": "PASS",
+      "detail": "helpfulness missing exactly when total_feedback_count = 0: True; 561,466 undefined rows"
+    },
+    {
+      "id": "V12",
+      "check": "Invalid values detected",
+      "status": "PASS",
+      "detail": "{'price<=0': 0, 'negative votes': 0, 'pos+neg!=total': 0, 'helpfulness outside 0-1': 0, 'date outside 2008-2023': 0}"
+    },
+    {
+      "id": "V13",
+      "check": "Repeat-review and placeholder flags",
+      "status": "PASS",
+      "detail": "repeat author-product flag: 5,525 before dedup, 5,301 after (= 5,525 - 224); placeholder rows flagged 64"
+    },
+    {
+      "id": "V14",
+      "check": "Standardisation preserves originals",
+      "status": "PASS",
+      "detail": "eye_color_std has no 'Grey' (original keeps 4,859); hair_color_std keeps both 'brown' and 'brunette'; skin_tone_std has no 'notSureST' (original keeps 70)"
+    },
+    {
+      "id": "V15a",
+      "check": "Text normalisation leaves no HTML, URL, upper case or star phrase",
+      "status": "PASS",
+      "detail": "remaining: {'upper': 0, 'html': 0, 'url': 0, 'star': 0, 'neg_lost': 0, 'empty_unflagged': 0}"
+    },
+    {
+      "id": "V15b",
+      "check": "Negations preserved in the stop-word-reduced text",
+      "status": "PASS",
+      "detail": "706,466 reviews contain a negation word; reviews that lost all negations after stop-word removal: 0"
+    },
+    {
+      "id": "V15c",
+      "check": "Protected terms never in the stop-word list; unit tests",
+      "status": "PASS",
+      "detail": "protected words found in stop list: none; unit-test outputs: ['did not work not worth', 'no irritation never burning', 'not use too thick not hydrating', 'gave visit urltoken creme']"
+    },
+    {
+      "id": "V15d",
+      "check": "Empty normalised texts are explained",
+      "status": "PASS",
+      "detail": "rows with text but empty normalised text and no non-Latin/very-short flag: 0"
+    },
+    {
+      "id": "V15e",
+      "check": "Language detection",
+      "status": "NOT TESTED",
+      "detail": "No language-identification library was used; Latin-script non-English reviews (e.g. Spanish) are not separated, only non-Latin scripts are flagged"
+    },
+    {
+      "id": "V16",
+      "check": "Feature values are consistent and every added column is documented",
+      "status": "PASS",
+      "detail": "value checks ok: True; derived columns 51, documented 54, undocumented none"
+    },
+    {
+      "id": "V17",
+      "check": "Raw files unchanged since step 01 (SHA-256) and equal to Week 2",
+      "status": "PASS",
+      "detail": "6/6 files identical to the step-01 manifest; manifest matches Week 2 checksums: True"
+    },
+    {
+      "id": "V18a",
+      "check": "Author-grouped train/test split has no reviewer overlap",
+      "status": "PASS",
+      "detail": "970,730 eligible reviews, 776,060 train / 194,670 test, reviewer groups shared: 0; largest rating-group share gap 0.18 percentage points (seed 42)"
+    },
+    {
+      "id": "V18b",
+      "check": "Class balance for sentiment/rating modelling",
+      "status": "WARNING",
+      "detail": "negative (1-2 star) share 10.4%, neutral 7.5%, positive 82.1%: use stratified splits, class weights and macro-F1/PR-AUC"
+    },
+    {
+      "id": "V18c",
+      "check": "Recommendation label availability for H1",
+      "status": "WARNING",
+      "detail": "is_recommended exists for 84.7% of reviews, almost all from 2018 onward; H1 must be tested on recorded reviews only and era-checked"
+    },
+    {
+      "id": "V18f",
+      "check": "Profile attributes for H3 segment analysis",
+      "status": "WARNING",
+      "detail": "eye/hair/skin-tone/skin-type are blank in 100%/100%/73%/50% of 2008-2016 reviews but 4.3%/6.1%/4.2%/1.8% from 2018: segment analyses must use 2018+ (or control for era)"
+    },
+    {
+      "id": "V18d",
+      "check": "Time-based split feasible",
+      "status": "PASS",
+      "detail": "reviews per year 2021/2022/2023: 201,986/192,212/49,531 (2023 covers January-March only)"
+    },
+    {
+      "id": "V18e",
+      "check": "Label leakage from review text",
+      "status": "PASS",
+      "detail": "26,849 raw reviews quote a star rating; star phrases remaining in normalised text: 0"
+    },
+    {
+      "id": "V19",
+      "check": "Deterministic re-run (same input + same code -> same output)",
+      "status": "PASS",
+      "detail": "fingerprint of all non-text output columns identical to the previous run of the same code (code hash 2d8a17f67e399279; 2 runs of this code)"
+    },
+    {
+      "id": "V20",
+      "check": "Portability to other Python versions / operating systems",
+      "status": "NOT TESTED",
+      "detail": "executed only with Python 3.12 on Linux; see README for the tested library versions"
+    },
+    {
+      "id": "V21",
+      "check": "Outliers",
+      "status": "WARNING",
+      "detail": "910 rows carry an outlier flag; all were retained after investigation (no invalid values), analysts can filter with the flags"
+    },
+    {
+      "id": "V22",
+      "check": "Free-product disclosure flag accuracy",
+      "status": "WARNING",
+      "detail": "keyword rule; in a random spot check of 30 flagged reviews (seed 7) all 30 stated that a brand-provided free/complimentary/sample product was received, but the check was read by the pipeline author, it measures precision only (recall unknown) and is not an independent labelled test"
+    }
+  ]
+}

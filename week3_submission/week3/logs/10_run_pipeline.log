@@ -1,0 +1,82 @@
+2026-11-16 01:34:10,369 | INFO    | Week 3 pipeline started; raw data: /mnt/user-data/uploads; processed output: /home/claude/work/Sephora_YuvaIntern_Week2_Project_FINAL/sephora-customer-review-analysis/data_processed; seed 42
+2026-11-16 01:34:54,901 | INFO    | loaded 1,094,411 review rows and 8,494 catalogue rows (11.4s)
+2026-11-16 01:34:54,901 | INFO    | === STEP 02: 02_missing_value_analysis ===
+2026-11-16 01:34:56,364 | INFO    | missing cells (18 raw columns): 1,760,170; is_recommended blank 2008-2016: 100.0%; 2018+: 0.005%
+2026-11-16 01:34:56,365 | INFO    | === STEP 03: 03_missing_value_handling ===
+2026-11-16 01:34:56,527 | INFO    | [03] Parse submission_time to datetime (review_date); is_recommended to nullable Int8 | affected=1,094,411 rows 1,094,411 -> 1,094,411
+2026-11-16 01:34:56,941 | INFO    | [03] Add missingness flags (recommendation_recorded, recommendation_era, has_votes, helpfulness_defined, has_text, has_title, n_profile_attributes) | affected=1,094,411 rows 1,094,411 -> 1,094,411
+2026-11-16 01:34:56,943 | INFO    | [03] Decision: is_recommended left missing (no imputation) | affected=167,988 rows 1,094,411 -> 1,094,411
+2026-11-16 01:34:56,944 | INFO    | [03] Decision: helpfulness left missing where there are 0 votes | affected=561,592 rows 1,094,411 -> 1,094,411
+2026-11-16 01:34:56,944 | INFO    | [03] Decision: rows without review_text retained for non-text analysis | affected=1,444 rows 1,094,411 -> 1,094,411
+2026-11-16 01:34:56,960 | INFO    | cells filled by imputation: 0 (policy: none)
+2026-11-16 01:34:56,960 | INFO    | === STEP 04: 04_duplicate_detection ===
+2026-11-16 01:35:01,839 | INFO    | [04] Flag repeat author-product reviews (before deduplication) | affected=5,525 rows 1,094,411 -> 1,094,411
+2026-11-16 01:35:01,839 | INFO    | [04] Flag placeholder reviewer IDs | affected=64 rows 1,094,411 -> 1,094,411
+2026-11-16 01:35:02,523 | INFO    | [04] Remove exact duplicate rows (keep first copy); full audit file written | affected=224 rows 1,094,411 -> 1,094,187
+2026-11-16 01:35:27,613 | INFO    | [04] Flag variant cross-posted reviews (same author, same text, 2+ product IDs); mark primary copy | affected=239,807 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:27,613 | INFO    | [04] Flag repeated text shared by different authors | affected=964 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:27,614 | INFO    | duplicates: 224 extra copies in 149 groups removed; repeat flags 5525 -> 5301 after dedup
+2026-11-16 01:35:27,615 | INFO    | === STEP 05: 05_outlier_detection ===
+2026-11-16 01:35:39,752 | INFO    | [05] Flag review-length outliers (log-scale IQR extreme fence) | affected=3 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:39,752 | INFO    | [05] Flag very short (<=2 words) and non-Latin-script texts | affected=135 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:39,752 | INFO    | [05] Flag helpfulness-vote outliers | affected=904 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:39,752 | INFO    | [05] Flag reviews of extreme-price products | affected=4 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:39,752 | INFO    | [05] Remove invalid records (impossible rating/price) | affected=0 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:39,763 | INFO    | === STEP 06: 06_data_standardization ===
+2026-11-16 01:35:40,505 | INFO    | [06] Merge spelling variant eye_color 'Grey' -> 'gray' in eye_color_std | affected=4,859 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:40,506 | INFO    | [06] Set skin_tone 'notSureST' to missing in skin_tone_std (+ flag) | affected=70 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:42,945 | INFO    | [06] Hair colour 'brown' vs 'brunette': KEEP SEPARATE (hair_color_std keeps both) | affected=10,539 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:44,822 | INFO    | [06] Collapse repeated spaces in product_name -> product_name_std | affected=10,619 rows 1,094,187 -> 1,094,187
+2026-11-16 01:35:46,275 | INFO    | [06] Clean catalogue: drop 6 sparse columns, parse ingredient/highlight lists, add n_ingredients, n_highlights | affected=8,494 rows 8,494 -> 8,494
+2026-11-16 01:35:46,281 | INFO    | === STEP 07: 07_text_preprocessing ===
+2026-11-16 01:36:53,306 | INFO    | [07] Normalise review_text -> review_text_norm (HTML, URL token, accents, quotes, contractions, star phrases, case, punctuation) | affected=1,092,743 rows 1,094,187 -> 1,094,187
+2026-11-16 01:36:53,307 | INFO    | [07] Remove stop words with protected-term list -> review_text_tokens | affected=1,092,743 rows 1,094,187 -> 1,094,187
+2026-11-16 01:36:53,309 | INFO    | [07] Flag star-rating phrases, URLs and free-product disclosures | affected=132,405 rows 1,094,187 -> 1,094,187
+2026-11-16 01:37:04,385 | INFO    | negation retained: default 1.1% vs custom 100.0% of 64918 sampled reviews with negation
+2026-11-16 01:37:04,629 | INFO    | === STEP 08: 08_feature_engineering ===
+2026-11-16 01:37:05,107 | INFO    | [08] Create review_year, review_month, rating_group, product/brand/author counts, unique_review_flag, text_model_eligible | affected=1,094,187 rows 1,094,187 -> 1,094,187
+2026-11-16 01:37:17,556 | INFO    | processed data written: 1,094,187 rows x 73 columns -> /home/claude/work/Sephora_YuvaIntern_Week2_Project_FINAL/sephora-customer-review-analysis/data_processed/reviews_clean.parquet
+2026-11-16 01:37:17,557 | INFO    | === STEP 11: 11_quality_dashboard ===
+2026-11-16 01:37:18,329 | INFO    | figure created by fig_missing
+2026-11-16 01:37:18,847 | INFO    | figure created by fig_duplicates
+2026-11-16 01:37:19,116 | INFO    | figure created by fig_ratings
+2026-11-16 01:37:20,096 | INFO    | figure created by fig_outliers
+2026-11-16 01:37:20,658 | INFO    | figure created by fig_standardization
+2026-11-16 01:37:22,138 | INFO    | figure created by fig_text_length
+2026-11-16 01:37:22,473 | INFO    | figure created by fig_recommendation_era
+2026-11-16 01:37:22,885 | INFO    | figure created by fig_crosspost
+2026-11-16 01:37:23,321 | INFO    | figure created by fig_flowchart
+2026-11-16 01:37:24,459 | INFO    | === STEP 09: 09_data_validation ===
+2026-11-16 01:37:24,487 | INFO    | V01 PASS       Output files exist | 7/7 data/table/result files present; 10 figures present
+2026-11-16 01:37:24,585 | INFO    | V02 PASS       Processed files can be loaded | reviews_clean.parquet 1,094,187 rows x 73 columns; products_clean.csv 8,494 rows
+2026-11-16 01:37:24,585 | INFO    | V03 PASS       Required columns present | 37/37 required columns
+2026-11-16 01:37:25,226 | INFO    | V04 PASS       Data types are correct | rating int, review_date datetime, flags bool, is_recommended Int8 in {0,1,NA}, ids text, row_id unique
+2026-11-16 01:37:25,231 | INFO    | V05 PASS       Ratings within 1-5 and complete | min 1, max 5, missing 0
+2026-11-16 01:37:25,461 | INFO    | V06 PASS       Product IDs handled consistently | 2,351 product IDs; all in catalogue: True; max names/brands per ID: 1; max prices per ID: 1; all match 'P<digits>': True
+2026-11-16 01:37:46,321 | INFO    | V07 PASS       Exact duplicates removed | 0 duplicated rows (18 raw columns) in the processed data
+2026-11-16 01:37:46,321 | INFO    | V10 PASS       Original columns unchanged for every retained row | 1,094,187 retained rows compared with the raw files on 19 original columns; value differences: 0
+2026-11-16 01:37:46,345 | INFO    | V08 PASS       Row counts reconcile (input - removed = output) | 1,094,411 input - 224 removed (audit file) = 1,094,187 output; rows absent from output vs raw files: 224; every audit row points to a retained row: True
+2026-11-16 01:37:46,347 | INFO    | V09 PASS       Missing values measured and not imputed | is_recommended missing 167,873 (raw 167,988 minus 115 in removed duplicates = 167,873); cells imputed: 0
+2026-11-16 01:37:46,355 | INFO    | V11 PASS       Zero votes distinguished from missing helpfulness | helpfulness missing exactly when total_feedback_count = 0: True; 561,466 undefined rows
+2026-11-16 01:37:46,376 | INFO    | V12 PASS       Invalid values detected | {'price<=0': 0, 'negative votes': 0, 'pos+neg!=total': 0, 'helpfulness outside 0-1': 0, 'date outside 2008-2023': 0}
+2026-11-16 01:37:46,378 | INFO    | V13 PASS       Repeat-review and placeholder flags | repeat author-product flag: 5,525 before dedup, 5,301 after (= 5,525 - 224); placeholder rows flagged 64
+2026-11-16 01:37:47,229 | INFO    | V14 PASS       Standardisation preserves originals | eye_color_std has no 'Grey' (original keeps 4,859); hair_color_std keeps both 'brown' and 'brunette'; skin_tone_std has no 'notSureST' (original keeps 70)
+2026-11-16 01:37:53,199 | INFO    | V15a PASS       Text normalisation leaves no HTML, URL, upper case or star phrase | remaining: {'upper': 0, 'html': 0, 'url': 0, 'star': 0, 'neg_lost': 0, 'empty_unflagged': 0}
+2026-11-16 01:37:53,199 | INFO    | V15b PASS       Negations preserved in the stop-word-reduced text | 706,466 reviews contain a negation word; reviews that lost all negations after stop-word removal: 0
+2026-11-16 01:37:53,199 | INFO    | V15c PASS       Protected terms never in the stop-word list; unit tests | protected words found in stop list: none; unit-test outputs: ['did not work not worth', 'no irritation never burning', 'not use too thick not hydrating', 'gave visit urltoken creme']
+2026-11-16 01:37:53,199 | INFO    | V15d PASS       Empty normalised texts are explained | rows with text but empty normalised text and no non-Latin/very-short flag: 0
+2026-11-16 01:37:53,199 | INFO    | V15e NOT TESTED Language detection | No language-identification library was used; Latin-script non-English reviews (e.g. Spanish) are not separated, only non-Latin scripts are flagged
+2026-11-16 01:37:53,506 | INFO    | V16 PASS       Feature values are consistent and every added column is documented | value checks ok: True; derived columns 51, documented 54, undocumented none
+2026-11-16 01:37:54,461 | INFO    | V17 PASS       Raw files unchanged since step 01 (SHA-256) and equal to Week 2 | 6/6 files identical to the step-01 manifest; manifest matches Week 2 checksums: True
+2026-11-16 01:37:56,694 | INFO    | V18a PASS       Author-grouped train/test split has no reviewer overlap | 970,730 eligible reviews, 776,060 train / 194,670 test, reviewer groups shared: 0; largest rating-group share gap 0.18 percentage points (seed 42)
+2026-11-16 01:37:56,697 | INFO    | V18b WARNING    Class balance for sentiment/rating modelling | negative (1-2 star) share 10.4%, neutral 7.5%, positive 82.1%: use stratified splits, class weights and macro-F1/PR-AUC
+2026-11-16 01:37:56,698 | INFO    | V18c WARNING    Recommendation label availability for H1 | is_recommended exists for 84.7% of reviews, almost all from 2018 onward; H1 must be tested on recorded reviews only and era-checked
+2026-11-16 01:37:56,698 | INFO    | V18f WARNING    Profile attributes for H3 segment analysis | eye/hair/skin-tone/skin-type are blank in 100%/100%/73%/50% of 2008-2016 reviews but 4.3%/6.1%/4.2%/1.8% from 2018: segment analyses must use 2018+ (or control for era)
+2026-11-16 01:37:56,712 | INFO    | V18d PASS       Time-based split feasible | reviews per year 2021/2022/2023: 201,986/192,212/49,531 (2023 covers January-March only)
+2026-11-16 01:37:56,712 | INFO    | V18e PASS       Label leakage from review text | 26,849 raw reviews quote a star rating; star phrases remaining in normalised text: 0
+2026-11-16 01:37:56,714 | INFO    | V19 PASS       Deterministic re-run (same input + same code -> same output) | fingerprint of all non-text output columns identical to the previous run of the same code (code hash 2d8a17f67e399279; 2 runs of this code)
+2026-11-16 01:37:56,714 | INFO    | V20 NOT TESTED Portability to other Python versions / operating systems | executed only with Python 3.12 on Linux; see README for the tested library versions
+2026-11-16 01:37:56,715 | INFO    | V21 WARNING    Outliers | 910 rows carry an outlier flag; all were retained after investigation (no invalid values), analysts can filter with the flags
+2026-11-16 01:37:56,715 | INFO    | V22 WARNING    Free-product disclosure flag accuracy | keyword rule; in a random spot check of 30 flagged reviews (seed 7) all 30 stated that a brand-provided free/complimentary/sample product was received, but the check was read by the pipeline author, it measures precision only (recall unknown) and is not an independent labelled test
+2026-11-16 01:37:56,718 | INFO    | VALIDATION SUMMARY: {'PASS': 24, 'WARNING': 5, 'NOT TESTED': 2}
+2026-11-16 01:37:56,987 | INFO    | pipeline finished in 227 s; validation: {'PASS': 24, 'WARNING': 5, 'NOT TESTED': 2}

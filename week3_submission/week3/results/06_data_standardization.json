@@ -1,0 +1,126 @@
+{
+  "label_year_span": {
+    "eye_color=Grey": [
+      2012,
+      2023
+    ],
+    "eye_color=gray": [
+      2017,
+      2023
+    ],
+    "hair_color=brown": [
+      2017,
+      2023
+    ],
+    "hair_color=brunette": [
+      2017,
+      2023
+    ]
+  },
+  "grey_gray_years_both_used": 7,
+  "grey_share_of_grey_gray_by_year_pct": {
+    "2008": -1.0,
+    "2009": -1.0,
+    "2010": -1.0,
+    "2011": -1.0,
+    "2012": 100.0,
+    "2013": 100.0,
+    "2014": 100.0,
+    "2015": 100.0,
+    "2016": -1.0,
+    "2017": 93.4,
+    "2018": 97.3,
+    "2019": 94.9,
+    "2020": 97.0,
+    "2021": 98.8,
+    "2022": 99.7,
+    "2023": 15.2
+  },
+  "brown_brunette": {
+    "n_brown": 403058,
+    "n_brunette": 10539,
+    "tv_brown_vs_brunette_eye_color": 0.016,
+    "tv_noise_floor_brown_halves_eye_color": 0.0019,
+    "tv_brown_vs_brunette_skin_tone": 0.386,
+    "tv_noise_floor_brown_halves_skin_tone": 0.0018,
+    "tv_brown_vs_brunette_skin_type": 0.0063,
+    "tv_noise_floor_brown_halves_skin_type": 0.0018,
+    "tv_brown_vs_black_eye_color": 0.3391,
+    "mean_rating_brown": 4.2855,
+    "mean_rating_brunette": 4.2272,
+    "brunette_years_used": 7,
+    "brown_years_used": 7,
+    "brunette_share_of_brown_plus_brunette_pct_by_year": {
+      "2008": -1.0,
+      "2009": -1.0,
+      "2010": -1.0,
+      "2011": -1.0,
+      "2012": -1.0,
+      "2013": -1.0,
+      "2014": -1.0,
+      "2015": -1.0,
+      "2016": -1.0,
+      "2017": 3.73,
+      "2018": 2.73,
+      "2019": 6.22,
+      "2020": 2.54,
+      "2021": 0.91,
+      "2022": 0.25,
+      "2023": 11.62
+    },
+    "decision": "KEEP SEPARATE",
+    "decision_reason": "profiles distinguishable (TV vs 2x noise floor); labels used side by side in 7 calendar years"
+  },
+  "product_name_rows_changed": 10619,
+  "product_names_distinct_changed": 25,
+  "product_names_distinct_raw": 2334,
+  "product_names_distinct_std": 2334,
+  "product_name_examples": [
+    "Mini The Essence  Skincare Boosting Treatment",
+    "Goodbye Acne  Max Complexion Correction Pads",
+    "Slaai  Makeup-Melting Butter Cleanser"
+  ],
+  "review_vs_catalogue_name_exact_mismatch_rows": 0,
+  "review_vs_catalogue_name_mismatch_after_whitespace_fix_rows": 0,
+  "review_vs_catalogue_brand_mismatch_rows": 0,
+  "names_shared_by_multiple_ids_std": 17,
+  "date_strings_matching_yyyy_mm_dd": 1094187,
+  "date_strings_not_matching": 0,
+  "date_range": [
+    "2008-08-28",
+    "2023-03-21"
+  ],
+  "dates_before_2008_or_after_2023": 0,
+  "ingredients_unparseable": 0,
+  "catalogue_primary_category_distinct_raw_vs_casefold": [
+    9,
+    9
+  ],
+  "catalogue_secondary_category_distinct_raw_vs_casefold": [
+    41,
+    41
+  ],
+  "catalogue_tertiary_category_distinct_raw_vs_casefold": [
+    118,
+    118
+  ],
+  "catalogue_rows": 8494,
+  "catalogue_columns_kept": 25,
+  "catalogue_columns_dropped": [
+    "sale_price_usd",
+    "value_price_usd",
+    "variation_desc",
+    "child_max_price",
+    "child_min_price",
+    "child_count"
+  ],
+  "catalogue_sparse_dropped_missing_pct": {
+    "sale_price_usd": 96.82,
+    "value_price_usd": 94.69,
+    "variation_desc": 85.28,
+    "child_max_price": 67.58,
+    "child_min_price": 67.58,
+    "child_count": 0.0
+  },
+  "catalogue_ingredient_count_median": 27.0
+}

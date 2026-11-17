@@ -1,0 +1,51 @@
+{
+  "derived_columns": 51,
+  "documented_features": 54,
+  "undocumented_columns": [],
+  "flag_counts": {
+    "recommendation_recorded": 926314,
+    "has_votes": 532721,
+    "helpfulness_defined": 532721,
+    "has_text": 1092743,
+    "has_title": 783562,
+    "reviewer_placeholder_flag": 64,
+    "duplicate_review_flag": 149,
+    "repeat_author_product_flag": 5301,
+    "crossposted_review_flag": 239807,
+    "crosspost_primary_flag": 117925,
+    "shared_text_multi_author_flag": 964,
+    "templated_text_flag": 241227,
+    "word_count_outlier_flag": 3,
+    "very_short_text_flag": 126,
+    "non_latin_text_flag": 9,
+    "votes_outlier_flag": 904,
+    "price_outlier_flag": 4,
+    "skin_tone_unsure_flag": 70,
+    "has_star_phrase": 26849,
+    "has_url": 44,
+    "free_product_disclosure_flag": 108509,
+    "product_min_n_flag": 844888,
+    "unique_review_flag": 972305,
+    "text_model_eligible": 1092612
+  },
+  "records_with_any_quality_flag": 349059,
+  "rating_group_counts": {
+    "positive": 898129,
+    "negative": 114245,
+    "neutral": 81813
+  },
+  "products_meeting_min_n": 565,
+  "unique_review_rows": 972305,
+  "text_model_eligible_rows": 1092612,
+  "output_fingerprint_non_text_columns": 4397048199398071580,
+  "output_rows": 1094187,
+  "output_columns": 73,
+  "output_files": {
+    "reviews": "/home/claude/work/Sephora_YuvaIntern_Week2_Project_FINAL/sephora-customer-review-analysis/data_processed/reviews_clean.parquet",
+    "products": "/home/claude/work/Sephora_YuvaIntern_Week2_Project_FINAL/sephora-customer-review-analysis/data_processed/products_clean.csv"
+  },
+  "output_bytes": {
+    "reviews": 539636290,
+    "products": 7602689
+  }
+}

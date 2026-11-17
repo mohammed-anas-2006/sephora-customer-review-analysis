@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "review_length (characters)": {
+      "n": 1092743,
+      "max": 6448.0,
+      "median": 263.0,
+      "n_above_raw_extreme": 15020,
+      "n_above_log_extreme": 3,
+      "pct_above_log_extreme": 0.0
+    },
+    "word_count": {
+      "n": 1092743,
+      "max": 1216.0,
+      "median": 50.0,
+      "n_above_raw_extreme": 14017,
+      "n_above_log_extreme": 3,
+      "pct_above_log_extreme": 0.0
+    },
+    "total_feedback_count (reviews with >=1 vote)": {
+      "n": 532721,
+      "max": 5464.0,
+      "median": 4.0,
+      "n_above_raw_extreme": 27789,
+      "n_above_log_extreme": 904,
+      "pct_above_log_extreme": 0.17
+    },
+    "total_pos_feedback_count (reviews with >=1 vote)": {
+      "n": 532721,
+      "max": 5050.0,
+      "median": 3.0,
+      "n_above_raw_extreme": 26837,
+      "n_above_log_extreme": 489,
+      "pct_above_log_extreme": 0.092
+    },
+    "total_neg_feedback_count (reviews with >=1 vote)": {
+      "n": 532721,
+      "max": 1159.0,
+      "median": 1.0,
+      "n_above_raw_extreme": 43914,
+      "n_above_log_extreme": 9817,
+      "pct_above_log_extreme": 1.843
+    },
+    "price_usd (one value per product)": {
+      "n": 2351,
+      "max": 1900.0,
+      "median": 44.0,
+      "n_above_raw_extreme": 100,
+      "n_above_log_extreme": 1,
+      "pct_above_log_extreme": 0.043
+    },
+    "reviews per product": {
+      "n": 2351,
+      "max": 16126.0,
+      "median": 164.0,
+      "n_above_raw_extreme": 128,
+      "n_above_log_extreme": 0,
+      "pct_above_log_extreme": 0.0
+    },
+    "reviews per author (excl. placeholders)": {
+      "n": 503195,
+      "max": 292.0,
+      "median": 1.0,
+      "n_above_raw_extreme": 28091,
+      "n_above_log_extreme": 9380,
+      "pct_above_log_extreme": 1.864
+    }
+  },
+  "longest_reviews_mean_unique_word_ratio": 0.434,
+  "word_count_log_extreme_fence": 977.2,
+  "word_count_outliers_flagged": 3,
+  "very_short_text_rows": 126,
+  "one_word_text_rows": 43,
+  "non_latin_text_rows": 9,
+  "votes_log_extreme_fence": 242.0,
+  "votes_outliers_flagged": 904,
+  "votes_max": 5464,
+  "votes_pos_plus_neg_equals_total_all_rows": true,
+  "review_price_equals_catalogue_price_all_products": true,
+  "price_log_extreme_fence": 983.5,
+  "price_raw_extreme_fence": 192.0,
+  "price_outlier_products": 1,
+  "price_outlier_reviews": 4,
+  "price_min": 3.0,
+  "price_max": 1900.0,
+  "mean_rating_all": 4.2991,
+  "mean_rating_without_flagged": 4.2995,
+  "mean_rating_word_count_outliers": 3.667,
+  "mean_rating_votes_outliers": 3.853,
+  "mean_rating_price_outliers": 3.75,
+  "spearman_wordcount_rating_all": -0.0312,
+  "spearman_wordcount_rating_without_outliers": -0.0312,
+  "rows_flagged_any_outlier": 910,
+  "word_count_cap_value": 208,
+  "word_count_values_capped": 14017,
+  "invalid_records_removed": 0
+}

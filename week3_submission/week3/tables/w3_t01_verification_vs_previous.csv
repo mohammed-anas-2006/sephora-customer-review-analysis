@@ -1,0 +1,45 @@
+metric,key,previously_reported,source,recomputed,status
+Review rows (5 files),n_reviews,1094411.0,Week 1 report/Week 2 report,1094411.0,MATCH
+Distinct product_id in reviews,n_products_reviewed,2351.0,Week 1 report,2351.0,MATCH
+Distinct brand_name in reviews,n_brands_reviewed,142.0,Week 1 report,142.0,MATCH
+Distinct author_id,n_authors,503216.0,Week 1 report,503216.0,MATCH
+Rows in product_info.csv,n_catalogue_products,8494.0,Week 1 report,8494.0,MATCH
+Distinct brands in catalogue,n_catalogue_brands,304.0,Week 2 report,304.0,MATCH
+Catalogue products with no review,catalogue_without_reviews,6143.0,Week 2 report,6143.0,MATCH
+Review product_id absent from catalogue,review_products_not_in_catalogue,0.0,Week 1 report,0.0,MATCH
+Sum of catalogue 'reviews' for reviewed products,catalogue_reviews_listed,1090564.0,Week 2 report,1090564.0,MATCH
+1-star reviews,rating_1,61223.0,Week 1 report,61223.0,MATCH
+2-star reviews,rating_2,53032.0,Week 1 report,53032.0,MATCH
+3-star reviews,rating_3,81816.0,Week 1 report,81816.0,MATCH
+4-star reviews,rating_4,199389.0,Week 1 report,199389.0,MATCH
+5-star reviews,rating_5,698951.0,Week 1 report,698951.0,MATCH
+Mean rating,rating_mean,4.2992,Week 2 report,4.2992,MATCH
+is_recommended = 1,rec_yes,778160.0,Week 1 report,778160.0,MATCH
+is_recommended = 0,rec_no,148263.0,Week 1 report,148263.0,MATCH
+is_recommended missing,rec_missing,167988.0,Week 1 report,167988.0,MATCH
+is_recommended missing (%),rec_missing_pct,15.35,Week 2 report (Week 1 text says 15.4% in places),15.35,MATCH
+review_text missing,miss_review_text,1444.0,Week 1 report,1444.0,MATCH
+review_title missing,miss_review_title,310654.0,Week 1 report,310654.0,MATCH
+hair_color missing,miss_hair_color,226768.0,Week 1 report,226768.0,MATCH
+eye_color missing,miss_eye_color,209628.0,Week 1 report,209628.0,MATCH
+skin_tone missing,miss_skin_tone,170539.0,Week 1 report,170539.0,MATCH
+skin_type missing,miss_skin_type,111557.0,Week 1 report,111557.0,MATCH
+helpfulness missing,miss_helpfulness,561592.0,Week 1 report,561592.0,MATCH
+Reviews with total_feedback_count = 0,zero_vote_reviews,561592.0,Week 2 report (51.3%),561592.0,MATCH
+"Exact duplicate rows (ignoring row counter), extra copies",exact_duplicates,224.0,Week 1 report/Week 2 report,224.0,MATCH
+Rows repeating an earlier author+product pair,author_product_repeats,5525.0,Week 2 report,5525.0,MATCH
+Rows with non-numeric author_id,placeholder_rows,64.0,Week 2 report,64.0,MATCH
+Distinct non-numeric author_id values,placeholder_distinct,21.0,Week 2 report,21.0,MATCH
+Placeholder rows starting 'orderGen',placeholder_ordergen,60.0,Week 2 report,60.0,MATCH
+Placeholder rows equal to 'dummyUser',placeholder_dummyuser,4.0,Week 2 report,4.0,MATCH
+eye_color == 'Grey',eye_Grey,4859.0,Week 2 report,4859.0,MATCH
+eye_color == 'gray',eye_gray,621.0,Week 2 report,621.0,MATCH
+hair_color == 'brown',hair_brown,403099.0,Week 2 report,403099.0,MATCH
+hair_color == 'brunette',hair_brunette,10541.0,Week 2 report,10541.0,MATCH
+skin_tone == 'notSureST',tone_notSureST,70.0,Week 2 report,70.0,MATCH
+skin_tone == 'ebony',tone_ebony,3.0,Week 2 report,3.0,MATCH
+Product names shared by >1 product_id,names_shared_by_ids,17.0,Week 2 report,17.0,MATCH
+Products with < 10 reviews,products_lt10_reviews,229.0,Week 2 report,229.0,MATCH
+Median reviews per product,reviews_per_product_median,164.0,Week 1 report,164.0,MATCH
+Max reviews per product,reviews_per_product_max,16138.0,Week 1 report,16138.0,MATCH
+Rows minus distinct 'Unnamed: 0' values,counter_repeated_values,492281.0,Week 1 report/Week 2 report,492281.0,MATCH

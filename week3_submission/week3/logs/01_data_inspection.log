@@ -1,0 +1,14 @@
+2026-11-16 01:34:11,246 | INFO    | sha256 reviews_0-250.csv          97c0e4beb282 MATCH
+2026-11-16 01:34:11,304 | INFO    | sha256 reviews_1250-end.csv       54d9ec2339da MATCH
+2026-11-16 01:34:11,518 | INFO    | sha256 reviews_250-500.csv        a84ce0dae700 MATCH
+2026-11-16 01:34:11,623 | INFO    | sha256 reviews_500-750.csv        7ebed9367af4 MATCH
+2026-11-16 01:34:11,740 | INFO    | sha256 reviews_750-1250.csv       2db1f683b851 MATCH
+2026-11-16 01:34:11,792 | INFO    | sha256 product_info.csv           d5ddb391be52 MATCH
+2026-11-16 01:34:22,773 | INFO    | read reviews_0-250.csv          rows=   602130 cols=19 (11.0s)
+2026-11-16 01:34:23,494 | INFO    | read reviews_1250-end.csv       rows=    49977 cols=19 (0.7s)
+2026-11-16 01:34:26,808 | INFO    | read reviews_250-500.csv        rows=   206725 cols=19 (3.3s)
+2026-11-16 01:34:28,554 | INFO    | read reviews_500-750.csv        rows=   116262 cols=19 (1.7s)
+2026-11-16 01:34:30,381 | INFO    | read reviews_750-1250.csv       rows=   119317 cols=19 (1.8s)
+2026-11-16 01:34:30,621 | INFO    | combined review rows: 1094411
+2026-11-16 01:34:40,779 | INFO    | verification: 44 MATCH, 0 DIFFERS
+2026-11-16 01:34:43,325 | INFO    | results written to /home/claude/work/Sephora_YuvaIntern_Week2_Project_FINAL/sephora-customer-review-analysis/week3/results/01_data_inspection.json

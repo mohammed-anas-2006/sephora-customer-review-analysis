@@ -1,0 +1,25 @@
+step,operation,records_affected,rows_before,rows_after,note
+03,Parse submission_time to datetime (review_date); is_recommended to nullable Int8,1094411,1094411,1094411,No value changed; strict parsing raised no error
+03,"Add missingness flags (recommendation_recorded, recommendation_era, has_votes, helpfulness_defined, has_text, has_title, n_profile_attributes)",1094411,1094411,1094411,Flags only; original columns untouched
+03,Decision: is_recommended left missing (no imputation),167988,1094411,1094411,Structural absence before 2017; see step 02
+03,Decision: helpfulness left missing where there are 0 votes,561592,1094411,1094411,"Undefined, not unknown"
+03,Decision: rows without review_text retained for non-text analysis,1444,1094411,1094411,Excluded from text tasks via has_text
+04,Flag repeat author-product reviews (before deduplication),5525,1094411,1094411,"Flagged, not removed"
+04,Flag placeholder reviewer IDs,64,1094411,1094411,"Flagged, not removed"
+04,Remove exact duplicate rows (keep first copy); full audit file written,224,1094411,1094187,w3_duplicate_audit_removed_rows.csv
+04,"Flag variant cross-posted reviews (same author, same text, 2+ product IDs); mark primary copy",239807,1094187,1094187,"Flagged, not removed; 121882 non-primary copies"
+04,Flag repeated text shared by different authors,964,1094187,1094187,"Flagged, not removed"
+05,Flag review-length outliers (log-scale IQR extreme fence),3,1094187,1094187,Retained; original text untouched
+05,Flag very short (<=2 words) and non-Latin-script texts,135,1094187,1094187,Retained; excluded from English text modelling only
+05,Flag helpfulness-vote outliers,904,1094187,1094187,Retained; votes_log1p provided
+05,Flag reviews of extreme-price products,4,1094187,1094187,Retained; prices verified against catalogue
+05,Remove invalid records (impossible rating/price),0,1094187,1094187,None found; no outlier removed
+06,Merge spelling variant eye_color 'Grey' -> 'gray' in eye_color_std,4859,1094187,1094187,Original eye_color preserved
+06,Set skin_tone 'notSureST' to missing in skin_tone_std (+ flag),70,1094187,1094187,Original skin_tone preserved
+06,Hair colour 'brown' vs 'brunette': KEEP SEPARATE (hair_color_std keeps both),10539,1094187,1094187,profiles distinguishable (TV vs 2x noise floor); labels used side by side in 7 calendar years
+06,Collapse repeated spaces in product_name -> product_name_std,10619,1094187,1094187,product_id remains the key
+06,"Clean catalogue: drop 6 sparse columns, parse ingredient/highlight lists, add n_ingredients, n_highlights",8494,8494,8494,Rows unchanged; missing catalogue values not imputed
+07,"Normalise review_text -> review_text_norm (HTML, URL token, accents, quotes, contractions, star phrases, case, punctuation)",1092743,1094187,1094187,Original review_text preserved
+07,Remove stop words with protected-term list -> review_text_tokens,1092743,1094187,1094187,"default list 318 words, custom 286; 32 protected words kept"
+07,"Flag star-rating phrases, URLs and free-product disclosures",132405,1094187,1094187,Flags only
+08,"Create review_year, review_month, rating_group, product/brand/author counts, unique_review_flag, text_model_eligible",1094187,1094187,1094187,Features only

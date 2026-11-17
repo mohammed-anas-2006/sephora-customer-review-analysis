@@ -1,0 +1,54 @@
+{
+  "total_missing_cells_raw": 1760170,
+  "columns_with_missing": 8,
+  "rec_2017_missing_vs_rating_cramers_v": 0.0431,
+  "rec_2017_mean_rating_missing": 4.31,
+  "rec_2017_mean_rating_present": 4.405,
+  "rec_missing_before_2017_pct": 100.0,
+  "rec_missing_2018plus_pct": 0.005,
+  "helpfulness_missing_iff_zero_votes": true,
+  "zero_vote_reviews": 561592,
+  "text_missing_pct_by_rating": {
+    "1": 0.193,
+    "2": 0.143,
+    "3": 0.078,
+    "4": 0.089,
+    "5": 0.144
+  },
+  "text_missing_vs_rating_cramers_v": 0.0081,
+  "profile_missing_pct_2008_2016": {
+    "skin_type": 50.35,
+    "skin_tone": 72.68,
+    "eye_color": 99.53,
+    "hair_color": 100.0
+  },
+  "profile_missing_pct_2018plus": {
+    "skin_type": 1.78,
+    "skin_tone": 4.15,
+    "eye_color": 4.29,
+    "hair_color": 6.14
+  },
+  "profile_missing_count_distribution": {
+    "0": 844865,
+    "1": 40818,
+    "2": 54337,
+    "3": 48564,
+    "4": 105827
+  },
+  "profile_all_four_missing": 105827,
+  "profile_none_missing": 844865,
+  "profile_missing_jaccard": {
+    "skin_type|skin_tone": 0.604,
+    "skin_type|eye_color": 0.523,
+    "skin_type|hair_color": 0.485,
+    "skin_tone|eye_color": 0.655,
+    "skin_tone|hair_color": 0.671,
+    "eye_color|hair_color": 0.829
+  },
+  "attr_missing_vs_rating_cramers_v": {
+    "skin_type": 0.0217,
+    "skin_tone": 0.0234,
+    "eye_color": 0.0229,
+    "hair_color": 0.0231
+  }
+}
